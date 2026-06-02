@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Portal — To-Do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="nav-logo">📚 <span>Student</span>Portal</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="todo.html" class="active">To-Do</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="shop.html">🛒 Shop</a>
+    </div>
+  </nav>
+
+  <!-- ── TO-DO SECTION ── -->
+  <section id="todo" class="active">
+    <div class="container">
+
+      <h1 class="section-title">📋 My To-Do List</h1>
+      <p class="section-sub">Stay organised and get things done!</p>
+
+      <div class="card">
+
+        <!-- Add Task Row -->
+        <div class="todo-input-row">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="Add a new task and press Enter..."
+            onkeydown="if(event.key==='Enter') addTodo()"
+          />
+          <button class="btn btn-primary" onclick="addTodo()">+ Add</button>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="todo-filters">
+          <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+          <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+          <button class="filter-btn" onclick="setFilter('done', this)">Done</button>
+        </div>
+
+        <!-- Task List -->
+        <ul class="todo-list" id="todo-list"></ul>
+
+        <!-- Stats -->
+        <div class="todo-stats">
+          <div class="todo-stat">
+            <div class="num" id="stat-total">0</div>
+            <div class="lbl">Total</div>
+          </div>
+          <div class="todo-stat">
+            <div class="num" id="stat-active">0</div>
+            <div class="lbl">Active</div>
+          </div>
+          <div class="todo-stat">
+            <div class="num" id="stat-done">0</div>
+            <div class="lbl">Done</div>
+          </div>
+        </div>
+
+      </div><!-- /card -->
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

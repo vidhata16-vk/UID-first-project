@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Portal — Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="nav-logo">📚 <span>Student</span>Portal</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="todo.html">To-Do</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="shop.html" class="active">🛒 Shop</a>
+    </div>
+  </nav>
+
+  <!-- ── SHOP SECTION ── -->
+  <section id="shop" class="active">
+    <div class="container">
+
+      <!-- Header Row -->
+      <div class="shop-header">
+        <div>
+          <h1 class="section-title">🛒 Student Shop</h1>
+          <p class="section-sub" style="margin-bottom:0">Essentials for every student</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button
+            class="btn btn-outline btn-sm"
+            onclick="document.getElementById('loginModal').classList.add('open')"
+          >
+            🔐 Login
+          </button>
+          <button class="cart-btn" onclick="openCart()">
+            🛒 Cart
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="shop-search" style="margin-bottom:24px">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="🔍 Search products..."
+          oninput="filterProducts()"
+        />
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid"></div>
+
+    </div>
+  </section>
+
+  <!-- ── CART SIDEBAR ── -->
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-top">
+      <h3>Your Cart</h3>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items-list"></div>
+    <div class="cart-bottom">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cart-total">₹0</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="checkout()">Checkout 🎉</button>
+    </div>
+  </div>
+
+  <!-- ── LOGIN MODAL ── -->
+  <div
+    class="modal-overlay"
+    id="loginModal"
+    onclick="if(event.target===this) this.classList.remove('open')"
+  >
+    <div class="modal">
+      <button
+        class="modal-close"
+        onclick="document.getElementById('loginModal').classList.remove('open')"
+      >✕</button>
+      <h3>🔐 Login</h3>
+      <p class="modal-sub">Sign in for exclusive student discounts!</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@email.com" />
+        <span class="form-error" id="err-lemail">Enter a valid email.</span>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Password" />
+        <span class="form-error" id="err-lpass">Password is required.</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="doLogin()">Login</button>
+      <div id="login-success">✅ Logged in successfully!</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

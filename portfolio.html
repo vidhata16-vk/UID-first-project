@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Portal — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="nav-logo">📚 <span>Student</span>Portal</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html" class="active">Portfolio</a>
+      <a href="todo.html">To-Do</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="shop.html">🛒 Shop</a>
+    </div>
+  </nav>
+
+  <!-- ── PORTFOLIO SECTION ── -->
+  <section id="portfolio" class="active">
+    <div class="container">
+
+      <!-- Hero Banner -->
+      <div class="hero">
+        <div class="hero-avatar">
+          <img src="vidhata.png" alt="Vidhata Kumar" />
+        </div>
+        <div class="hero-info">
+          <h1>Vidhata Kumar</h1>
+          <p>Frontend Developer &amp; Student · BCA Final Year</p>
+          <div class="hero-tags">
+            <span>HTML / CSS</span>
+            <span>JavaScript</span>
+            <span>Responsive Design</span>
+            <span>Open to Work 🚀</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills + Proficiency Grid -->
+      <div class="about-grid">
+
+        <!-- Skill Pills -->
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.4rem;margin-bottom:4px">Skills</h2>
+          <p class="section-sub" style="margin-bottom:16px">Technologies I work with</p>
+          <div class="skill-list">
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">Responsive Design</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">Figma</span>
+            <span class="skill-pill">React (learning)</span>
+            <span class="skill-pill">Node.js (learning)</span>
+          </div>
+        </div>
+
+        <!-- Skill Bars -->
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.4rem;margin-bottom:4px">Proficiency</h2>
+          <p class="section-sub" style="margin-bottom:16px">Current level in key skills</p>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>HTML &amp; CSS</span><span>90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>JavaScript</span><span>75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>Git / GitHub</span><span>70%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:70%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-label"><span>React</span><span>40%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:40%"></div></div>
+          </div>
+        </div>
+
+      </div><!-- /about-grid -->
+
+      <!-- Achievements -->
+      <div class="card" style="margin-top:20px">
+        <h2 class="section-title" style="font-size:1.4rem;margin-bottom:4px">Achievements</h2>
+        <p class="section-sub">Milestones &amp; highlights</p>
+        <div class="achievements-grid">
+          <div class="achievement-item ach-blue">
+            <div class="ach-icon">🏆</div>
+            <div class="ach-title">Hackathon Finalist</div>
+            <div class="ach-sub">College Tech Fest 2024</div>
+          </div>
+          <div class="achievement-item ach-green">
+            <div class="ach-icon">🎓</div>
+            <div class="ach-title">Top 5% in Class</div>
+            <div class="ach-sub">BCA 5th Semester</div>
+          </div>
+          <div class="achievement-item ach-red">
+            <div class="ach-icon">🌐</div>
+            <div class="ach-title">3 Live Projects</div>
+            <div class="ach-sub">Deployed on GitHub Pages</div>
+          </div>
+          <div class="achievement-item ach-purple">
+            <div class="ach-icon">📜</div>
+            <div class="ach-title">JS Certificate</div>
+            <div class="ach-sub">freeCodeCamp 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="card" style="margin-top:20px">
+        <h2 class="section-title" style="font-size:1.4rem;margin-bottom:4px">Contact Me</h2>
+        <p class="section-sub">Let's connect!</p>
+
+        <div id="contact-msg">✅ Message sent! I'll get back to you soon.</div>
+
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="c-name" placeholder="Your name" />
+          <span class="form-error" id="err-name">Please enter your name.</span>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="c-email" placeholder="your@email.com" />
+          <span class="form-error" id="err-email">Please enter a valid email.</span>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="c-msg" rows="4" placeholder="Your message..."></textarea>
+          <span class="form-error" id="err-msg">Please enter a message.</span>
+        </div>
+        <button class="btn btn-primary" onclick="submitContact()">Send Message 🚀</button>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

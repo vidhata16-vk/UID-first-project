@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Portal — Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav>
+    <div class="nav-logo">📚 <span>Student</span>Portal</div>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="todo.html">To-Do</a>
+      <a href="quiz.html" class="active">Quiz</a>
+      <a href="shop.html">🛒 Shop</a>
+    </div>
+  </nav>
+
+  <!-- ── QUIZ SECTION ── -->
+  <section id="quiz" class="active">
+    <div class="container">
+
+      <h1 class="section-title">🧠 Web Dev Quiz</h1>
+      <p class="section-sub">Test your HTML, CSS &amp; JavaScript knowledge</p>
+
+      <!-- Quiz Main Panel -->
+      <div id="quiz-main">
+        <div class="card">
+
+          <!-- Progress Info -->
+          <div class="quiz-progress">
+            <span id="q-num">Question 1 of 6</span>
+            <span id="q-score-live">Score: 0</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="quiz-bar">
+            <div class="quiz-bar-fill" id="q-bar" style="width:0%"></div>
+          </div>
+
+          <!-- Question Text -->
+          <p class="quiz-question" id="q-text"></p>
+
+          <!-- Answer Options -->
+          <div class="quiz-options" id="q-options"></div>
+
+          <!-- Feedback Message -->
+          <div class="quiz-feedback" id="q-feedback"></div>
+
+          <!-- Next Button -->
+          <div class="quiz-nav" id="q-next" style="display:none">
+            <span></span>
+            <button class="btn btn-primary" onclick="nextQuestion()">Next →</button>
+          </div>
+
+        </div>
+      </div><!-- /quiz-main -->
+
+      <!-- Result Screen -->
+      <div id="quiz-result" style="display:none">
+        <div class="card quiz-result">
+          <div class="quiz-score-ring" id="score-ring" style="--pct:0%">
+            <div class="quiz-score-inner">
+              <span class="big" id="final-score"></span>
+              <span class="sm">score</span>
+            </div>
+          </div>
+          <h2 id="result-title"></h2>
+          <p id="result-msg" style="color:var(--muted);margin:8px 0 24px"></p>
+          <button class="btn btn-primary" onclick="restartQuiz()">🔄 Try Again</button>
+        </div>
+      </div><!-- /quiz-result -->
+
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
